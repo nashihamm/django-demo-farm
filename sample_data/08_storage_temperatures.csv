@@ -1,0 +1,5 @@
+name,min_temp,max_temp,description
+Suhu Ruang,15,30,Penyimpanan pada suhu ruangan normal
+Sejuk,8,15,Penyimpanan pada tempat sejuk
+Dingin,2,8,Penyimpanan dalam kulkas
+Beku,-20,-10,Penyimpanan dalam freezer
