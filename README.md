@@ -150,8 +150,26 @@ Password: admin123
 - **Storage Temperature**: Suhu penyimpanan
 - **Unit**: Satuan (Box, Strip, Tablet, dll)
 
-### Main Data:
+### Product Data:
 - **Product**: Data produk lengkap dengan 33 field
+
+### Inventory Management (Stock Control):
+- **Purchase Order**: Pemesanan barang ke supplier
+- **Purchase Order Item**: Detail item dalam PO
+- **Stock In**: Penerimaan barang dari supplier
+- **Stock In Item**: Detail barang yang diterima (dengan batch & expired date)
+- **Stock Batch**: Tracking batch & expired date per produk
+- **Stock Opname**: Stock taking / cek fisik stok
+- **Stock Opname Item**: Detail hasil stock opname
+- **Stock Adjustment**: Koreksi stok (rusak, kadaluarsa, hilang, dll)
+- **Current Stock**: Summary stok real-time per produk
+
+### Sales & Transactions:
+- **Customer**: Data pelanggan (Regular, Member, Insurance)
+- **Sale**: Transaksi penjualan dengan auto stock update
+- **Sale Item**: Detail item penjualan (FIFO batch selection)
+- **Prescription**: Resep dokter dengan approval workflow
+- **Prescription Item**: Detail obat dalam resep
 
 ## Product Fields (33 Fields)
 
@@ -189,12 +207,55 @@ Password: admin123
 32. Barcode
 33. Tags
 
+## 📋 Documentation
+
+### 🔄 [WORKFLOW.md](WORKFLOW.md) - Complete Business Process
+- Step-by-step workflow diagrams
+- Best practices & DO's/DON'Ts
+- Quick reference guide
+- Troubleshooting common issues
+
+### 🔗 [INTEGRATION.md](INTEGRATION.md) - Module Integration
+- System architecture & data flow
+- Auto-integration features
+- Module dependencies
+- FIFO implementation
+- Permission integration
+- Performance optimization
+
 ## Tech Stack
 
 - Django 4.2
+- django-unfold 0.72+ (Modern Admin UI with Sidebar)
 - django-import-export 3.3+
 - SQLite (development)
 - Python 3.12
+
+## UI Features
+
+### Modern Admin Interface (Unfold)
+- 🎨 Ultra-modern Material Design
+- 📱 Fully responsive & mobile-friendly
+- 🎯 **Clean sidebar navigation** (collapsible sections)
+- 🔍 Search in sidebar
+- 📊 Material Design icons
+- ⚡ Fast & compact layout
+- 🌙 Dark mode support
+- 📋 Tabs for related models
+
+### Sidebar Navigation (Collapsible)
+- 🏠 **Dashboard** - Main dashboard
+- 📦 **Master Data** - Products, Suppliers, Categories, Manufacturers
+- 🏭 **Inventory** - Current Stock, PO, Stock In, Batches, Opname, Adjustments
+- 💰 **Sales** - Sales, Customers, Prescriptions
+- 👥 **Users & Access** - Users, Groups, Profiles
+
+### Compact & Clean Design
+- Reduced spacing for better data density
+- Sticky submit buttons at top
+- Compact tables and forms
+- Better use of screen space
+- Professional look & feel
 
 ## Development
 
@@ -222,3 +283,217 @@ python manage.py runserver
 ## License
 
 Demo project untuk pembelajaran
+
+
+## Sales & Transaction Features
+
+### Customer Management
+- 3 tipe customer: Regular, Member, Insurance
+- Auto-generate customer code
+- Member points system (1 point per Rp 10,000)
+- Insurance tracking
+
+### Sales Transaction
+- Auto-generate invoice number (INV-YYYYMMDD-XXX)
+- Multiple payment methods (Cash, Debit, Credit, QRIS, Transfer, Insurance)
+- Auto-fill selling price dari product
+- Auto-select batch (FIFO - First In First Out)
+- Auto calculate change amount
+- Link to prescription (optional)
+
+### FIFO (First In First Out)
+- Otomatis pilih batch dengan expired date paling dekat
+- Prioritas: Oldest expired date first
+- Prevent expired stock dari terjual
+- Optimal stock rotation
+
+### Prescription Management
+- Auto-generate prescription number (RX-YYYYMMDD-XXX)
+- Workflow: Pending → Approved → Dispensed
+- Apoteker approval required
+- Link to doctor & diagnosis
+- Dosage instructions per item
+- Auto-create sale from prescription
+
+### Auto Stock Update
+- Complete sale → Auto reduce stock (FIFO)
+- Cancel sale → Auto restore stock
+- Update current stock real-time
+- Member points auto calculate
+
+## Inventory Management Features
+
+### Purchase Order (PO)
+- Buat PO ke supplier
+- Status: Draft → Submitted → Approved → Received → Cancelled
+- Auto calculate subtotal, discount, tax, total
+- Track received quantity per item
+
+### Stock In (Penerimaan Barang)
+- Terima barang dari supplier (bisa dari PO atau langsung)
+- Input batch number & expired date per item
+- Auto create stock batch saat status completed
+- Link ke invoice supplier
+
+### Stock Batch Management
+- Track setiap batch dengan expired date
+- Alert expired & near expiry (30, 90 hari)
+- FIFO (First In First Out) ready
+- Color coded expiry status
+
+### Stock Opname
+- Stock taking / cek fisik stok
+- Compare system qty vs physical qty
+- Auto calculate difference
+- Generate adjustment dari hasil opname
+
+### Stock Adjustment
+- Koreksi stok masuk/keluar
+- Reason: Damaged, Expired, Lost, Found, Return, Opname, Other
+- Auto update stock batch quantity
+- Audit trail lengkap
+
+### Current Stock Summary
+- Real-time stock per produk
+- Total quantity & batches
+- Expired & near expiry quantity
+- Stock status: Out of Stock, Low Stock, OK, Overstock
+- Alert berdasarkan minimum/maximum stock
+
+## Inventory Workflow
+
+1. **Pembelian**:
+   - Buat Purchase Order → Submit → Approve
+   - Supplier kirim barang
+   - Buat Stock In → Input batch & expired date → Complete
+   - Stock otomatis bertambah
+
+2. **Stock Opname**:
+   - Buat Stock Opname → Input physical count
+   - System compare dengan qty di sistem
+   - Generate Stock Adjustment untuk selisih
+
+3. **Adjustment**:
+   - Barang rusak/kadaluarsa → Stock Adjustment (Out)
+   - Barang ketemu → Stock Adjustment (In)
+   - Auto update stock batch
+
+4. **Monitoring**:
+   - Cek Current Stock untuk lihat stok real-time
+   - Monitor expired & near expiry di Stock Batches
+   - Alert low stock & overstock
+
+## Smart Features (User-Friendly)
+
+### 🤖 Auto-Generate Nomor
+- **PO Number**: Auto `PO-YYYYMMDD-001`
+- **Receipt Number**: Auto `RCV-YYYYMMDD-001`
+- **Opname Number**: Auto `OPN-YYYYMMDD-001`
+- **Adjustment Number**: Auto `ADJ-YYYYMMDD-001`
+- **Batch Number**: Auto `BATCH-YYYYMMDD-PRODUCTCODE`
+
+### ⚡ Quick Actions (One-Click)
+- **Purchase Order**: Submit, Approve, Cancel
+- **Stock In**: Complete & Update Stock, Cancel
+- **Stock Opname**: Complete & Create Adjustments
+
+### 🎯 Smart Auto-Fill
+- **Unit Price**: Auto-fill dari product net price
+- **Expected Date**: Auto 7 hari dari PO date
+- **Expired Date**: Default 2 tahun dari hari ini
+- **System Quantity**: Auto-fill dari current stock saat opname
+- **Batch Number**: Auto-generate jika kosong
+
+### 🎨 Visual Indicators
+- **Status Badges**: Color-coded (Draft, Submitted, Approved, dll)
+- **Expiry Alerts**: 
+  - 🔴 EXPIRED (merah)
+  - 🟠 30 days (orange)
+  - 🟡 90 days (kuning)
+  - 🟢 OK (hijau)
+- **Stock Status**:
+  - 🔴 OUT OF STOCK
+  - 🟠 LOW STOCK
+  - 🔵 OVERSTOCK
+  - 🟢 OK
+
+### 📊 Bulk Operations
+- Submit multiple POs sekaligus
+- Approve multiple POs sekaligus
+- Complete multiple Stock Ins sekaligus
+- Refresh multiple stocks sekaligus
+
+### 🔔 Auto Updates
+- Stock batch otomatis dibuat saat Stock In completed
+- Current stock otomatis update saat adjustment
+- PO status otomatis jadi "Received" saat Stock In completed
+- Total harga otomatis calculate
+
+## User Roles & Permissions
+
+### 5 Role Utama:
+
+#### 1. 👑 Admin/Owner
+- **Full access** ke semua fitur
+- Manage users & roles
+- View semua reports
+- **Login**: `admin / admin123`
+
+#### 2. 💊 Apoteker
+- Manage products (add, edit, view)
+- Full inventory management (PO, Stock In, Opname, Adjustment)
+- Approve prescriptions (future)
+- View stock & reports
+- **Login**: `apoteker / apoteker123`
+
+#### 3. 💰 Kasir
+- Sales transactions (future)
+- View products & prices
+- View current stock
+- Cannot edit products or inventory
+- **Login**: `kasir / kasir123`
+
+#### 4. 📦 Staff Gudang
+- Receive goods (Stock In)
+- Stock opname & adjustments
+- View & manage stock batches
+- View PO (cannot create/edit)
+- **Login**: `gudang / gudang123`
+
+#### 5. 🛒 Staff Purchasing
+- Create & manage Purchase Orders
+- Manage suppliers
+- View stock levels
+- Cannot receive goods
+- **Login**: `purchasing / purchasing123`
+
+### Permission Matrix
+
+| Feature | Admin | Apoteker | Kasir | Gudang | Purchasing |
+|---------|-------|----------|-------|--------|------------|
+| Products (Add/Edit) | ✅ | ✅ | ❌ | ❌ | ❌ |
+| Products (View) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Purchase Order | ✅ | ✅ | ❌ | View | ✅ |
+| Stock In | ✅ | ✅ | ❌ | ✅ | ❌ |
+| Stock Opname | ✅ | ✅ | ❌ | ✅ | ❌ |
+| Stock Adjustment | ✅ | ✅ | ❌ | ✅ | ❌ |
+| Current Stock | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Suppliers | ✅ | View | ❌ | ❌ | ✅ |
+| Sales | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Customers | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Prescriptions | ✅ | ✅ (Approve) | View | ❌ | ❌ |
+| Users & Roles | ✅ | ❌ | ❌ | ❌ | ❌ |
+
+## Management Commands
+
+```bash
+# Setup roles and permissions
+python manage.py setup_roles
+
+# Create demo users
+python manage.py create_demo_users
+
+# Update stock untuk semua produk
+python manage.py update_all_stock
+```
+# django-demo-farm
