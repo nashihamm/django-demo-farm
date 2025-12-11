@@ -1,0 +1,1569 @@
+/* ============================================
+   APOTEK POS - MODERN UI/UX DESIGN SYSTEM
+   Professional, Clean, Compact
+   ============================================ */
+
+/* Design Tokens */
+:root {
+    /* Spacing Scale */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 0.75rem;
+    --spacing-lg: 1rem;
+    --spacing-xl: 1.5rem;
+    --spacing-2xl: 2rem;
+    
+    /* Colors - Professional Palette */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-light: #dbeafe;
+    --color-success: #10b981;
+    --color-success-hover: #059669;
+    --color-danger: #ef4444;
+    --color-danger-hover: #dc2626;
+    --color-warning: #f59e0b;
+    --color-info: #3b82f6;
+    
+    /* Neutrals */
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-300: #d1d5db;
+    --color-gray-400: #9ca3af;
+    --color-gray-500: #6b7280;
+    --color-gray-600: #4b5563;
+    --color-gray-700: #374151;
+    --color-gray-800: #1f2937;
+    --color-gray-900: #111827;
+    
+    /* Typography */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 0.9375rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    
+    /* Borders */
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.375rem;
+    --border-radius-lg: 0.5rem;
+    --border-radius-xl: 0.75rem;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    
+    /* Transitions */
+    --transition-fast: 150ms ease-in-out;
+    --transition-base: 200ms ease-in-out;
+    --transition-slow: 300ms ease-in-out;
+}
+
+/* ============================================
+   FORM LAYOUT - Modern & Spacious
+   ============================================ */
+
+/* Form Container */
+#content-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+/* Form Rows - Better Spacing */
+.form-row {
+    margin-bottom: var(--spacing-lg) !important;
+    transition: all var(--transition-base);
+}
+
+.form-row:hover {
+    transform: translateX(2px);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg) !important;
+}
+
+/* Two Column Layout for Better Space Usage */
+@media (min-width: 1024px) {
+    .form-row.field-box {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: var(--spacing-lg);
+        align-items: start;
+    }
+    
+    .form-row.field-box label {
+        padding-top: var(--spacing-sm);
+        font-weight: 500;
+        color: var(--color-gray-700);
+    }
+}
+
+/* ============================================
+   TABLES - Clean Data Display
+   ============================================ */
+
+.results table {
+    font-size: var(--font-size-sm);
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    background: white;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.results th {
+    padding: var(--spacing-md) var(--spacing-lg) !important;
+    background: linear-gradient(to bottom, var(--color-gray-100), var(--color-gray-50));
+    font-weight: 600 !important;
+    color: var(--color-gray-700) !important;
+    text-align: left;
+    border-bottom: 2px solid var(--color-gray-300);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.results td {
+    padding: var(--spacing-md) var(--spacing-lg) !important;
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+.results tbody tr {
+    transition: all var(--transition-fast);
+}
+
+.results tbody tr:hover {
+    background: var(--color-gray-50);
+    transform: scale(1.001);
+}
+
+.results tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================
+   FIELDSETS - Card-Based Design
+   ============================================ */
+
+.fieldset {
+    margin-bottom: var(--spacing-xl) !important;
+    background: white;
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.fieldset:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-gray-300);
+}
+
+.fieldset h2 {
+    padding: var(--spacing-lg) var(--spacing-xl) !important;
+    font-size: var(--font-size-lg) !important;
+    font-weight: 600 !important;
+    color: var(--color-gray-900) !important;
+    background: linear-gradient(to right, var(--color-gray-50), white);
+    border-bottom: 2px solid var(--color-primary);
+    margin: 0 !important;
+    letter-spacing: -0.01em;
+}
+
+.fieldset .form-row {
+    padding: 0 var(--spacing-xl);
+}
+
+.fieldset .form-row:first-of-type {
+    padding-top: var(--spacing-lg);
+}
+
+.fieldset .form-row:last-of-type {
+    padding-bottom: var(--spacing-lg);
+}
+
+/* ============================================
+   INLINE FORMS - Clean Table Design
+   ============================================ */
+
+.inline-group {
+    margin-top: var(--spacing-xl);
+    background: white;
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.inline-group h2 {
+    padding: var(--spacing-lg) var(--spacing-xl) !important;
+    background: linear-gradient(to right, var(--color-gray-50), white);
+    border-bottom: 2px solid var(--color-info);
+    font-size: var(--font-size-lg) !important;
+    font-weight: 600;
+    color: var(--color-gray-900);
+    margin: 0;
+}
+
+.inline-group .tabular {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.inline-group .tabular thead th {
+    padding: var(--spacing-md) var(--spacing-lg) !important;
+    background: var(--color-gray-100);
+    font-size: var(--font-size-sm) !important;
+    font-weight: 600 !important;
+    color: var(--color-gray-700) !important;
+    text-align: left;
+    border-bottom: 2px solid var(--color-gray-300);
+    position: sticky;
+    top: 60px;
+    z-index: 10;
+}
+
+.inline-group .tabular tbody tr {
+    transition: all var(--transition-fast);
+}
+
+.inline-group .tabular tbody tr:hover {
+    background: var(--color-gray-50);
+}
+
+.inline-group .tabular tr td {
+    padding: var(--spacing-md) var(--spacing-lg) !important;
+    border-bottom: 1px solid var(--color-gray-200);
+    vertical-align: middle;
+}
+
+.inline-group .tabular tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================
+   BUTTONS - Modern & Tactile
+   ============================================ */
+
+button,
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input[type="submit"],
+.submit-row button,
+.submit-row a {
+    padding: 0.625rem 1.25rem !important;
+    font-size: var(--font-size-sm) !important;
+    font-weight: 500 !important;
+    border-radius: var(--border-radius-md) !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all var(--transition-fast) !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: var(--spacing-xs) !important;
+    box-shadow: var(--shadow-sm) !important;
+    margin-right: var(--spacing-sm) !important;
+}
+
+/* Primary Button (Save) */
+input[type="submit"][value*="Save"],
+input[type="submit"][name="_save"],
+.button.default {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover)) !important;
+    color: white !important;
+}
+
+input[type="submit"][value*="Save"]:hover,
+input[type="submit"][name="_save"]:hover,
+.button.default:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* Secondary Buttons */
+input[type="submit"][name="_continue"],
+input[type="submit"][name="_addanother"] {
+    background: white !important;
+    color: var(--color-primary) !important;
+    border: 1.5px solid var(--color-primary) !important;
+}
+
+input[type="submit"][name="_continue"]:hover,
+input[type="submit"][name="_addanother"]:hover {
+    background: var(--color-primary-light) !important;
+    transform: translateY(-1px);
+}
+
+/* Delete Button */
+.deletelink,
+.button.delete,
+input[type="submit"][value*="Delete"] {
+    background: var(--color-danger) !important;
+    color: white !important;
+}
+
+.deletelink:hover,
+.button.delete:hover,
+input[type="submit"][value*="Delete"]:hover {
+    background: var(--color-danger-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* Button Active State */
+button:active,
+input[type="submit"]:active {
+    transform: translateY(0) !important;
+}
+
+/* Compact pagination */
+.pagination {
+    padding: 0.75rem 1rem !important;
+}
+
+/* Compact filters */
+#changelist-filter h2 {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.9rem !important;
+}
+
+#changelist-filter h3 {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.85rem !important;
+}
+
+#changelist-filter li {
+    padding: 0.4rem 1rem !important;
+}
+
+/* ============================================
+   BREADCRUMBS - Navigation Trail
+   ============================================ */
+
+.breadcrumbs {
+    padding: var(--spacing-md) var(--spacing-xl) !important;
+    font-size: var(--font-size-sm) !important;
+    background: var(--color-gray-50);
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+.breadcrumbs a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.breadcrumbs a:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+/* Compact action bar */
+.actions {
+    padding: 0.75rem 1rem !important;
+}
+
+.actions select,
+.actions input {
+    padding: 0.5rem 0.75rem !important;
+}
+
+/* ============================================
+   HELP TEXT - Subtle & Informative
+   ============================================ */
+
+.help,
+.helptext {
+    display: block;
+    font-size: var(--font-size-xs) !important;
+    color: var(--color-gray-500) !important;
+    margin-top: var(--spacing-xs) !important;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+.help::before {
+    content: "ℹ️ ";
+    margin-right: var(--spacing-xs);
+}
+
+/* ============================================
+   LABELS - Clear Typography
+   ============================================ */
+
+label {
+    display: block;
+    margin-bottom: var(--spacing-sm) !important;
+    font-size: var(--font-size-sm) !important;
+    font-weight: 500 !important;
+    color: var(--color-gray-700) !important;
+    letter-spacing: 0.01em;
+}
+
+/* Required Field Indicator */
+.required label::after {
+    content: " *";
+    color: var(--color-danger);
+    font-weight: 600;
+}
+
+/* Compact cards */
+.card {
+    margin-bottom: 1rem !important;
+}
+
+.card-header {
+    padding: 0.75rem 1rem !important;
+}
+
+.card-body {
+    padding: 1rem !important;
+}
+
+/* ============================================
+   MESSAGES & ALERTS - Clear Notifications
+   ============================================ */
+
+.messagelist {
+    margin: var(--spacing-lg) var(--spacing-xl);
+    padding: 0;
+    list-style: none;
+}
+
+.messagelist li {
+    padding: var(--spacing-lg) var(--spacing-xl) !important;
+    margin-bottom: var(--spacing-md) !important;
+    border-radius: var(--border-radius-lg) !important;
+    border-left: 4px solid;
+    box-shadow: var(--shadow-md);
+    font-size: var(--font-size-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.messagelist .success {
+    background: #f0fdf4 !important;
+    border-left-color: var(--color-success) !important;
+    color: #166534;
+}
+
+.messagelist .success::before {
+    content: "✓";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--color-success);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.messagelist .error {
+    background: #fef2f2 !important;
+    border-left-color: var(--color-danger) !important;
+    color: #991b1b;
+}
+
+.messagelist .error::before {
+    content: "✕";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--color-danger);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.messagelist .warning {
+    background: #fffbeb !important;
+    border-left-color: var(--color-warning) !important;
+    color: #92400e;
+}
+
+.messagelist .warning::before {
+    content: "⚠";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--color-warning);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.messagelist .info {
+    background: #eff6ff !important;
+    border-left-color: var(--color-info) !important;
+    color: #1e40af;
+}
+
+.messagelist .info::before {
+    content: "ℹ";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--color-info);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* Make sidebar more compact */
+nav[aria-label="Sidebar"] {
+    font-size: 0.9rem;
+}
+
+nav[aria-label="Sidebar"] a {
+    padding: 0.5rem 1rem !important;
+}
+
+/* Compact search bar */
+#searchbar {
+    padding: 0.5rem 0.75rem !important;
+}
+
+/* Reduce spacing in change list */
+#changelist {
+    padding: 1rem !important;
+}
+
+#changelist .results {
+    margin-top: 0.5rem !important;
+}
+
+/* Compact date/time widgets */
+.datetime input {
+    padding: 0.5rem 0.75rem !important;
+}
+
+/* Compact select2 */
+.select2-container--default .select2-selection--single {
+    height: 38px !important;
+    padding: 0.5rem 0.75rem !important;
+}
+
+/* Compact inline add/delete buttons */
+.inline-deletelink {
+    padding: 0.25rem 0.5rem !important;
+    font-size: 0.85rem !important;
+}
+
+.add-row a {
+    padding: 0.5rem 1rem !important;
+}
+
+/* Better spacing for checkboxes */
+.checkbox-row,
+.radio-row {
+    margin: 0.5rem 0 !important;
+}
+
+/* Compact object tools */
+.object-tools {
+    margin-bottom: 1rem !important;
+}
+
+.object-tools li {
+    margin-left: 0.5rem !important;
+}
+
+.object-tools a {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.9rem !important;
+}
+
+/* Reduce header height */
+header {
+    padding: 0.75rem 1rem !important;
+}
+
+/* Compact module lists on dashboard */
+.module {
+    margin-bottom: 1rem !important;
+}
+
+.module h2 {
+    padding: 0.75rem 1rem !important;
+    font-size: 1rem !important;
+}
+
+.module table {
+    font-size: 0.875rem;
+}
+
+/* ============================================
+   ERROR & VALIDATION - Clear Feedback
+   ============================================ */
+
+.errorlist {
+    margin: var(--spacing-sm) 0 !important;
+    padding: var(--spacing-md) var(--spacing-lg) !important;
+    background: #fef2f2 !important;
+    border-left: 4px solid var(--color-danger) !important;
+    border-radius: var(--border-radius-md) !important;
+    font-size: var(--font-size-sm) !important;
+    color: #991b1b !important;
+    list-style: none !important;
+}
+
+.errorlist li {
+    padding: var(--spacing-xs) 0;
+}
+
+.errorlist li::before {
+    content: "⚠️ ";
+    margin-right: var(--spacing-xs);
+}
+
+/* Error Input State */
+.errors input,
+.errors select,
+.errors textarea {
+    border-color: var(--color-danger) !important;
+    background-color: #fef2f2 !important;
+}
+
+.errors input:focus,
+.errors select:focus,
+.errors textarea:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Better inline form layout */
+.inline-related {
+    margin-bottom: 0.75rem !important;
+}
+
+/* Compact tabs */
+.tab-content {
+    padding: 1rem !important;
+}
+
+.nav-tabs .nav-link {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.9rem !important;
+}
+
+/* Reduce whitespace in forms */
+.form-horizontal .form-group {
+    margin-bottom: 0.75rem !important;
+}
+
+/* Compact readonly fields */
+.readonly {
+    padding: 0.5rem 0 !important;
+}
+
+/* Better button sizing */
+button,
+.button,
+input[type="submit"],
+input[type="button"] {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.9rem !important;
+}
+
+/* Compact file upload */
+.file-upload {
+    padding: 0.5rem 0.75rem !important;
+}
+
+/* Reduce spacing in related widget wrapper */
+.related-widget-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Compact import/export buttons */
+.import_export_buttons a {
+    padding: 0.5rem 1rem !important;
+    margin-right: 0.5rem !important;
+    font-size: 0.9rem !important;
+}
+
+/* ============================================
+   SUBMIT ROW - Sticky Action Bar
+   ============================================ */
+
+.submit-row {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(to bottom, white, var(--color-gray-50));
+    border-bottom: 2px solid var(--color-gray-200);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-lg) var(--spacing-xl) !important;
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* ============================================
+   OBJECT TOOLS - Action Buttons
+   ============================================ */
+
+.object-tools {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl) !important;
+    padding: 0 var(--spacing-xl);
+}
+
+.object-tools li {
+    list-style: none;
+    margin: 0 !important;
+}
+
+.object-tools a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: var(--spacing-xs) !important;
+    padding: 0.625rem 1.25rem !important;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover)) !important;
+    color: white !important;
+    border-radius: var(--border-radius-md) !important;
+    font-size: var(--font-size-sm) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: all var(--transition-fast) !important;
+}
+
+.object-tools a:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* ============================================
+   PAGINATION - Clean Navigation
+   ============================================ */
+
+.pagination {
+    padding: var(--spacing-lg) var(--spacing-xl) !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.pagination a,
+.pagination span {
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-fast);
+    min-width: 36px;
+    text-align: center;
+}
+
+.pagination a:hover {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+.pagination .this-page {
+    background: var(--color-primary) !important;
+    color: white !important;
+    border-color: var(--color-primary) !important;
+    font-weight: 600;
+}
+
+/* ============================================
+   FILTERS - Sidebar Filters
+   ============================================ */
+
+#changelist-filter {
+    background: white;
+    border-left: 1px solid var(--color-gray-200);
+    padding: var(--spacing-lg);
+}
+
+#changelist-filter h2 {
+    padding: var(--spacing-md) var(--spacing-lg) !important;
+    font-size: var(--font-size-base) !important;
+    font-weight: 600 !important;
+    color: var(--color-gray-900) !important;
+    background: var(--color-gray-100);
+    border-radius: var(--border-radius-md);
+    margin-bottom: var(--spacing-md);
+}
+
+#changelist-filter h3 {
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+    font-size: var(--font-size-sm) !important;
+    font-weight: 500 !important;
+    color: var(--color-gray-700) !important;
+    margin-top: var(--spacing-lg);
+}
+
+#changelist-filter li {
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition-fast);
+}
+
+#changelist-filter li:hover {
+    background: var(--color-gray-50);
+    padding-left: var(--spacing-lg) !important;
+}
+
+#changelist-filter li.selected {
+    background: var(--color-primary-light);
+    font-weight: 500;
+}
+
+#changelist-filter a {
+    color: var(--color-gray-700);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+}
+
+#changelist-filter li.selected a {
+    color: var(--color-primary);
+}
+
+/* ============================================
+   SEARCH BAR - Enhanced Search
+   ============================================ */
+
+#searchbar {
+    padding: 0.625rem 0.875rem !important;
+    border: 1.5px solid var(--color-gray-300) !important;
+    border-radius: var(--border-radius-md) !important;
+    font-size: var(--font-size-base) !important;
+    transition: all var(--transition-fast) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+#searchbar:focus {
+    border-color: var(--color-primary) !important;
+    box-shadow: var(--shadow-focus) !important;
+    outline: none !important;
+}
+
+#searchbar:hover {
+    border-color: var(--color-gray-400) !important;
+}
+
+/* ============================================
+   CHANGELIST - List View
+   ============================================ */
+
+#changelist {
+    padding: var(--spacing-xl) !important;
+}
+
+#changelist .results {
+    margin-top: var(--spacing-lg) !important;
+}
+
+/* ============================================
+   ACTION BAR - Bulk Actions
+   ============================================ */
+
+.actions {
+    padding: var(--spacing-lg) var(--spacing-xl) !important;
+    background: var(--color-gray-50);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.actions select,
+.actions input {
+    padding: 0.625rem 0.875rem !important;
+    border: 1.5px solid var(--color-gray-300) !important;
+    border-radius: var(--border-radius-md) !important;
+    font-size: var(--font-size-sm) !important;
+    transition: all var(--transition-fast) !important;
+}
+
+.actions button {
+    background: var(--color-primary) !important;
+    color: white !important;
+    border: none !important;
+    padding: 0.625rem 1.25rem !important;
+    border-radius: var(--border-radius-md) !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all var(--transition-fast) !important;
+}
+
+.actions button:hover {
+    background: var(--color-primary-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   DARK MODE SUPPORT
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-gray-50: #111827;
+        --color-gray-100: #1f2937;
+        --color-gray-200: #374151;
+        --color-gray-300: #4b5563;
+    }
+    
+    .submit-row {
+        background: linear-gradient(to bottom, #1f2937, #111827);
+        border-bottom-color: #374151;
+    }
+    
+    .fieldset,
+    .inline-group,
+    .results table {
+        background: #1f2937;
+        border-color: #374151;
+    }
+    
+    .fieldset h2,
+    .inline-group h2 {
+        background: linear-gradient(to right, #111827, #1f2937);
+        color: #f9fafb !important;
+    }
+    
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="url"],
+    input[type="password"],
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="time"],
+    select,
+    textarea {
+        background-color: #1f2937 !important;
+        border-color: #4b5563 !important;
+        color: #f9fafb !important;
+    }
+    
+    label {
+        color: #e5e7eb !important;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    #content-main {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+    
+    .form-row.field-box {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+    
+    .fieldset,
+    .inline-group {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .results th,
+    .results td {
+        padding: var(--spacing-sm) var(--spacing-md) !important;
+        font-size: var(--font-size-xs);
+    }
+    
+    .submit-row {
+        flex-wrap: wrap;
+        padding: var(--spacing-md) !important;
+    }
+    
+    .submit-row input[type="submit"],
+    .submit-row button {
+        padding: var(--spacing-sm) var(--spacing-md) !important;
+        font-size: var(--font-size-xs) !important;
+        flex: 1 1 auto;
+    }
+    
+    .fieldset h2,
+    .inline-group h2 {
+        font-size: var(--font-size-base) !important;
+        padding: var(--spacing-md) var(--spacing-lg) !important;
+    }
+    
+    .object-tools {
+        flex-direction: column;
+    }
+    
+    .object-tools a {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --spacing-xl: 1rem;
+        --spacing-2xl: 1.5rem;
+    }
+    
+    .fieldset,
+    .inline-group {
+        border-radius: var(--border-radius-md);
+    }
+    
+    .messagelist {
+        margin: var(--spacing-md);
+    }
+}
+
+/* Hide ALL unnecessary Django admin buttons and icons */
+.related-widget-wrapper-link,
+.related-lookup,
+.add-related,
+.change-related,
+.delete-related,
+.view-related,
+a[data-popup-opener],
+.related-widget-wrapper a[title*="Add"],
+.related-widget-wrapper a[title*="Change"],
+.related-widget-wrapper a[title*="Delete"],
+.related-widget-wrapper a[title*="View"],
+.related-widget-wrapper a[title*="Lookup"],
+.related-widget-wrapper > a {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Keep only the select/input field visible */
+.related-widget-wrapper {
+    display: block !important;
+}
+
+.related-widget-wrapper select,
+.related-widget-wrapper input[type="text"],
+.related-widget-wrapper input[type="number"] {
+    width: 100% !important;
+}
+
+/* ============================================
+   FORM INPUTS - Modern & Professional
+   ============================================ */
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+select,
+textarea {
+    border: 1.5px solid var(--color-gray-300) !important;
+    border-radius: var(--border-radius-md) !important;
+    padding: 0.625rem 0.875rem !important;
+    background-color: white !important;
+    font-size: var(--font-size-base) !important;
+    line-height: 1.5 !important;
+    transition: all var(--transition-fast) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+input[type="email"]:hover,
+input[type="url"]:hover,
+input[type="password"]:hover,
+input[type="date"]:hover,
+input[type="datetime-local"]:hover,
+input[type="time"]:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--color-gray-400) !important;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="password"]:focus,
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+input[type="time"]:focus,
+select:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: var(--shadow-focus) !important;
+    background-color: var(--color-primary-light) !important;
+}
+
+/* Disabled State */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    background-color: var(--color-gray-100) !important;
+    border-color: var(--color-gray-200) !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
+}
+
+/* Textarea Specific */
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Dark mode form fields */
+@media (prefers-color-scheme: dark) {
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="url"],
+    input[type="password"],
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="time"],
+    select,
+    textarea {
+        border-color: #4b5563 !important;
+        background-color: #1f2937 !important;
+        color: #f9fafb !important;
+    }
+    
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="email"]:focus,
+    input[type="url"]:focus,
+    input[type="password"]:focus,
+    input[type="date"]:focus,
+    input[type="datetime-local"]:focus,
+    input[type="time"]:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #60a5fa !important;
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1) !important;
+    }
+}
+
+/* ============================================
+   READONLY FIELDS - Distinct Appearance
+   ============================================ */
+
+.readonly {
+    padding: 0.625rem 0.875rem !important;
+    background: linear-gradient(to right, var(--color-gray-50), var(--color-gray-100)) !important;
+    border: 1.5px solid var(--color-gray-200) !important;
+    border-radius: var(--border-radius-md) !important;
+    color: var(--color-gray-600) !important;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    font-size: var(--font-size-sm) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .readonly {
+        background-color: #111827 !important;
+        border-color: #374151 !important;
+    }
+}
+
+/* ============================================
+   CHECKBOXES & RADIOS - Modern Controls
+   ============================================ */
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    border: 2px solid var(--color-gray-300) !important;
+    border-radius: var(--border-radius-sm) !important;
+    cursor: pointer !important;
+    transition: all var(--transition-fast) !important;
+    margin-right: var(--spacing-sm) !important;
+}
+
+input[type="radio"] {
+    border-radius: 50% !important;
+}
+
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+    border-color: var(--color-primary) !important;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+}
+
+/* Checkbox/Radio Row */
+.checkbox-row,
+.radio-row {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    margin: var(--spacing-sm) 0 !important;
+}
+
+.checkbox-row label,
+.radio-row label {
+    margin-bottom: 0 !important;
+    cursor: pointer;
+}
+
+/* Inline Delete Link */
+.inline-related .inline-deletelink {
+    background: var(--color-danger) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: var(--border-radius-sm) !important;
+    padding: 0.375rem 0.625rem !important;
+    font-size: var(--font-size-xs) !important;
+    font-weight: 500 !important;
+    transition: all var(--transition-fast) !important;
+    cursor: pointer !important;
+}
+
+.inline-related .inline-deletelink:hover {
+    background: var(--color-danger-hover) !important;
+    transform: scale(1.05);
+}
+
+/* Add Another Inline Button */
+.add-row {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: var(--color-gray-50);
+    border-top: 1px solid var(--color-gray-200);
+}
+
+.add-row a {
+    background: linear-gradient(135deg, var(--color-success), var(--color-success-hover)) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: var(--border-radius-md) !important;
+    padding: 0.625rem 1.25rem !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: var(--spacing-xs) !important;
+    font-size: var(--font-size-sm) !important;
+    font-weight: 500 !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: all var(--transition-fast) !important;
+}
+
+.add-row a::before {
+    content: "+ ";
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+.add-row a:hover {
+    background: var(--color-success-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md) !important;
+}
+
+/* Hide the view on site button if not needed */
+.viewsitelink {
+    display: none !important;
+}
+
+/* Clean up object tools */
+.object-tools a {
+    border-radius: 0.375rem !important;
+    padding: 0.5rem 1rem !important;
+}
+
+/* ============================================
+   SELECT2 - Enhanced Dropdowns
+   ============================================ */
+
+.select2-container--default .select2-selection--single {
+    border: 1.5px solid var(--color-gray-300) !important;
+    border-radius: var(--border-radius-md) !important;
+    height: auto !important;
+    padding: 0.625rem 0.875rem !important;
+    background: white !important;
+    transition: all var(--transition-fast) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.select2-container--default .select2-selection--single:hover {
+    border-color: var(--color-gray-400) !important;
+}
+
+.select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: var(--color-primary) !important;
+    outline: none !important;
+    box-shadow: var(--shadow-focus) !important;
+}
+
+.select2-dropdown {
+    border: 1.5px solid var(--color-gray-300) !important;
+    border-radius: var(--border-radius-md) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.select2-results__option--highlighted {
+    background-color: var(--color-primary) !important;
+}
+
+/* Hide calendar and clock shortcuts if they're cluttering */
+.datetimeshortcuts {
+    display: inline-flex !important;
+    gap: 0.25rem !important;
+    margin-left: 0.5rem !important;
+}
+
+.datetimeshortcuts a {
+    padding: 0.25rem 0.5rem !important;
+    font-size: 0.75rem !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 0.25rem !important;
+    text-decoration: none !important;
+}
+
+/* Clean up inline forms table */
+.inline-group table {
+    border-collapse: collapse !important;
+}
+
+.inline-group table td,
+.inline-group table th {
+    border: 1px solid #e5e7eb !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .inline-group table td,
+    .inline-group table th {
+        border-color: #374151 !important;
+    }
+}
+
+/* ============================================
+   LOADING STATES & ANIMATIONS
+   ============================================ */
+
+/* Smooth page transitions */
+#content-main {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading indicator for forms */
+form.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+form.loading::after {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border: 4px solid var(--color-gray-200);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    z-index: 9999;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   FOCUS VISIBLE - Accessibility
+   ============================================ */
+
+*:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-gray-400);
+    border-radius: var(--border-radius-lg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gray-500);
+}
+
+/* ============================================
+   TOOLTIPS - Helpful Hints
+   ============================================ */
+
+[title] {
+    position: relative;
+    cursor: help;
+}
+
+/* ============================================
+   EMPTY STATES
+   ============================================ */
+
+.results tbody tr:only-child td[colspan] {
+    text-align: center;
+    padding: var(--spacing-2xl) !important;
+    color: var(--color-gray-500);
+    font-style: italic;
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+    .submit-row,
+    .breadcrumbs,
+    nav[aria-label="Sidebar"],
+    header,
+    .object-tools,
+    .actions,
+    #changelist-filter {
+        display: none !important;
+    }
+    
+    .fieldset,
+    .inline-group,
+    .results table {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+    
+    body {
+        background: white !important;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.text-center {
+    text-align: center !important;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.font-bold {
+    font-weight: 600 !important;
+}
+
+.text-muted {
+    color: var(--color-gray-500) !important;
+}
+
+.text-success {
+    color: var(--color-success) !important;
+}
+
+.text-danger {
+    color: var(--color-danger) !important;
+}
+
+.text-warning {
+    color: var(--color-warning) !important;
+}
+
+.bg-highlight {
+    background-color: var(--color-primary-light) !important;
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

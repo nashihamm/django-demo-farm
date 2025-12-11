@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -31,6 +32,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'unfold',  # Must be before django.contrib.admin
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -40,6 +42,8 @@ INSTALLED_APPS = [
     'import_export',
     'master',
     'inventory',
+    'accounts',
+    'sales',
 ]
 
 MIDDLEWARE = [
@@ -119,8 +123,166 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_DIRS = [BASE_DIR / 'static']
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Unfold Settings
+UNFOLD = {
+    "SITE_TITLE": "Apotek POS",
+    "SITE_HEADER": "Apotek POS",
+    "SITE_URL": "/",
+    "SITE_ICON": None,
+    
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": True,
+        "navigation": [
+            {
+                "title": "Dashboard",
+                "separator": False,
+                "items": [
+                    {
+                        "title": "Dashboard",
+                        "icon": "dashboard",
+                        "link": "/admin/",
+                    },
+                ],
+            },
+            {
+                "title": "Master Data",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "Products",
+                        "icon": "medication",
+                        "link": "/admin/master/product/",
+                    },
+                    {
+                        "title": "Categories",
+                        "icon": "category",
+                        "link": "/admin/master/category/",
+                    },
+                    {
+                        "title": "Suppliers",
+                        "icon": "local_shipping",
+                        "link": "/admin/master/supplier/",
+                    },
+                    {
+                        "title": "Manufacturers",
+                        "icon": "factory",
+                        "link": "/admin/master/manufacturer/",
+                    },
+                ],
+            },
+            {
+                "title": "Inventory",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "Current Stock",
+                        "icon": "inventory",
+                        "link": "/admin/inventory/currentstock/",
+                    },
+                    {
+                        "title": "Purchase Orders",
+                        "icon": "shopping_cart",
+                        "link": "/admin/inventory/purchaseorder/",
+                    },
+                    {
+                        "title": "Stock In",
+                        "icon": "move_to_inbox",
+                        "link": "/admin/inventory/stockin/",
+                    },
+                    {
+                        "title": "Stock Batches",
+                        "icon": "layers",
+                        "link": "/admin/inventory/stockbatch/",
+                    },
+                    {
+                        "title": "Stock Opname",
+                        "icon": "fact_check",
+                        "link": "/admin/inventory/stockopname/",
+                    },
+                    {
+                        "title": "Adjustments",
+                        "icon": "sync_alt",
+                        "link": "/admin/inventory/stockadjustment/",
+                    },
+                ],
+            },
+            {
+                "title": "Sales",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "Sales",
+                        "icon": "point_of_sale",
+                        "link": "/admin/sales/sale/",
+                    },
+                    {
+                        "title": "Customers",
+                        "icon": "people",
+                        "link": "/admin/sales/customer/",
+                    },
+                    {
+                        "title": "Prescriptions",
+                        "icon": "description",
+                        "link": "/admin/sales/prescription/",
+                    },
+                ],
+            },
+            {
+                "title": "Users & Access",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "Users",
+                        "icon": "person",
+                        "link": "/admin/auth/user/",
+                    },
+                    {
+                        "title": "Groups",
+                        "icon": "group",
+                        "link": "/admin/auth/group/",
+                    },
+                    {
+                        "title": "User Profiles",
+                        "icon": "badge",
+                        "link": "/admin/accounts/userprofile/",
+                    },
+                ],
+            },
+        ],
+    },
+    
+    "TABS": [
+        {
+            "models": [
+                "master.product",
+            ],
+            "items": [
+                {
+                    "title": "Product Info",
+                    "link": "/admin/master/product/",
+                },
+                {
+                    "title": "Stock Batches",
+                    "link": "/admin/inventory/stockbatch/",
+                },
+            ],
+        },
+    ],
+    
+    "STYLES": [
+        lambda request: "css/unfold_custom.css",
+    ],
+}

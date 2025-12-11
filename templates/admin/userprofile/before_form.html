@@ -1,0 +1,25 @@
+{% if original %}
+<div class="unfold-card mb-4">
+  <div class="unfold-card-body">
+
+    <h3 class="text-lg font-semibold mb-2">Profil Karyawan</h3>
+
+    <p class="text-sm text-gray-600 mb-3">
+      Mengedit profil untuk user <b>{{ original.user.username }}</b>.
+    </p>
+
+    <div class="rounded bg-yellow-50 border border-yellow-200 p-3 text-sm text-yellow-800 mb-2">
+      ⚠️ Jika role/jabatan diganti, pastikan akses karyawan disesuaikan.
+    </div>
+
+  </div>
+</div>
+{% else %}
+<div class="unfold-card mb-4">
+  <div class="unfold-card-body">
+    <p class="text-sm text-gray-700">
+      Membuat profil baru. Pilih user dan tentukan role/jabatan.
+    </p>
+  </div>
+</div>
+{% endif %}

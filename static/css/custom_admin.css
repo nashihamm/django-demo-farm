@@ -1,0 +1,307 @@
+/* Custom CSS for Apotek POS Admin */
+
+/* Make sidebar more compact */
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link {
+    padding: 0.5rem 1rem;
+}
+
+.sidebar-dark-primary .nav-treeview > .nav-item > .nav-link {
+    padding: 0.4rem 1rem 0.4rem 2rem;
+}
+
+/* Compact navbar */
+.main-header.navbar {
+    padding: 0.5rem 1rem;
+}
+
+/* Move submit buttons to top of form */
+.submit-row {
+    position: sticky !important;
+    top: 0;
+    z-index: 999;
+    background: #fff;
+    padding: 10px 15px !important;
+    margin: 0 0 15px 0 !important;
+    border-bottom: 2px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Make submit buttons inline and compact */
+.submit-row input[type="submit"],
+.submit-row .deletelink-box {
+    margin: 0 5px 0 0 !important;
+    padding: 6px 15px !important;
+    display: inline-block !important;
+}
+
+/* Remove the right sidebar with buttons */
+.related-widget-wrapper-link {
+    display: inline-block !important;
+    margin-left: 5px !important;
+}
+
+/* Make form fields more compact */
+.form-row {
+    margin-bottom: 10px !important;
+}
+
+/* Compact table rows */
+#result_list tbody tr {
+    height: auto;
+}
+
+#result_list td, #result_list th {
+    padding: 8px 10px !important;
+}
+
+/* Compact fieldsets */
+.fieldset {
+    margin-bottom: 15px !important;
+}
+
+.fieldset h2 {
+    padding: 8px 10px !important;
+    font-size: 14px !important;
+}
+
+/* Make inline tables more compact */
+.inline-group .tabular tr.has_original td {
+    padding: 5px 8px !important;
+}
+
+.inline-group .tabular thead th {
+    padding: 8px 10px !important;
+}
+
+/* Compact pagination */
+.pagination {
+    margin: 10px 0 !important;
+}
+
+/* Make filters sidebar more compact */
+#changelist-filter {
+    width: 200px !important;
+}
+
+#changelist-filter h2 {
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+}
+
+#changelist-filter h3 {
+    padding: 5px 10px !important;
+    font-size: 12px !important;
+}
+
+#changelist-filter li {
+    padding: 3px 10px !important;
+}
+
+/* Make changelist more compact */
+#changelist {
+    padding: 15px !important;
+}
+
+#changelist .actions {
+    padding: 8px 10px !important;
+    margin-bottom: 10px !important;
+}
+
+/* Compact breadcrumbs */
+.breadcrumb {
+    padding: 8px 15px !important;
+    margin-bottom: 15px !important;
+}
+
+/* Make content area use full width */
+.content-wrapper {
+    margin-left: 250px !important;
+}
+
+.sidebar-collapse .content-wrapper {
+    margin-left: 0 !important;
+}
+
+/* Compact card headers */
+.card-header {
+    padding: 10px 15px !important;
+}
+
+.card-body {
+    padding: 15px !important;
+}
+
+/* Make buttons more compact */
+.btn {
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+}
+
+.btn-sm {
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+}
+
+/* Compact form labels */
+.form-group label {
+    margin-bottom: 5px !important;
+    font-weight: 500 !important;
+}
+
+/* Remove extra spacing in forms */
+.form-horizontal .form-group {
+    margin-bottom: 10px !important;
+}
+
+/* Make tabs more compact */
+.nav-tabs {
+    margin-bottom: 15px !important;
+}
+
+.nav-tabs .nav-link {
+    padding: 8px 15px !important;
+}
+
+/* Compact alerts */
+.alert {
+    padding: 10px 15px !important;
+    margin-bottom: 15px !important;
+}
+
+/* Make search bar more compact */
+#searchbar {
+    padding: 5px 10px !important;
+}
+
+/* Compact action buttons in list view */
+.actions select {
+    padding: 5px 10px !important;
+}
+
+.actions button {
+    padding: 6px 12px !important;
+}
+
+/* Make related widget links inline */
+.related-widget-wrapper {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.related-widget-wrapper select,
+.related-widget-wrapper input {
+    flex: 1 !important;
+}
+
+/* Compact help text */
+.help-block, .helptext {
+    font-size: 12px !important;
+    margin-top: 3px !important;
+    margin-bottom: 0 !important;
+}
+
+/* Make readonly fields more compact */
+.readonly {
+    padding: 6px 0 !important;
+}
+
+/* Compact error messages */
+.errorlist {
+    margin: 5px 0 !important;
+    padding: 5px 10px !important;
+}
+
+/* Make dashboard more compact */
+.dashboard-module {
+    margin-bottom: 15px !important;
+}
+
+.dashboard-module h2 {
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+}
+
+/* Compact module lists */
+.module h2 {
+    padding: 8px 12px !important;
+}
+
+.module caption {
+    padding: 8px 12px !important;
+}
+
+/* Make inline add/delete buttons more compact */
+.inline-deletelink {
+    padding: 4px 8px !important;
+}
+
+.add-row a {
+    padding: 6px 12px !important;
+}
+
+/* Responsive: collapse sidebar on smaller screens */
+@media (max-width: 991px) {
+    .content-wrapper {
+        margin-left: 0 !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    .submit-row,
+    .breadcrumb,
+    .sidebar,
+    .main-header {
+        display: none !important;
+    }
+    
+    .content-wrapper {
+        margin-left: 0 !important;
+    }
+}
+
+/* Sticky table headers */
+#result_list thead th {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Better spacing for inline forms */
+.inline-related {
+    margin-bottom: 10px !important;
+}
+
+/* Compact date/time widgets */
+.datetimeshortcuts {
+    margin-left: 5px !important;
+}
+
+/* Make autocomplete more compact */
+.select2-container--default .select2-selection--single {
+    height: 34px !important;
+    padding: 5px 10px !important;
+}
+
+/* Compact file upload */
+.file-upload {
+    padding: 8px 12px !important;
+}
+
+/* Better spacing for checkboxes and radios */
+.checkbox, .radio {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+}
+
+/* Compact import/export buttons */
+.import_export_buttons {
+    margin-bottom: 10px !important;
+}
+
+.import_export_buttons a {
+    padding: 6px 12px !important;
+    margin-right: 5px !important;
+}
